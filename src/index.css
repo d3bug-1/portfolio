@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-ink;
+  }
+}
+
+@layer components {
+    .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.15em] uppercase text-muted inline-flex items-center gap-2;
+  }
+  .eyebrow::before {
+    content: "[";
+    @apply text-muted-dim;
+  }
+  .eyebrow::after {
+    content: "]";
+    @apply text-muted-dim;
+  }
+  .eyebrow-accent {
+    @apply eyebrow text-accent;
+  }
+  .eyebrow-accent::before,
+  .eyebrow-accent::after {
+    @apply text-accent-glow;
+  }
+}
+
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active [role="button"] {
+  cursor: none;
+}
+.custom-cursor-active input,
+.custom-cursor-active textarea {
+  cursor: text;
+}
+
+.spotlight-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 20%), rgba(94, 234, 212, 0.06), transparent 60%);
+  transition: background 0.1s ease-out;
+}
+
+.scanline-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.025;
+  background: repeating-linear-gradient(to bottom, #fff 0px, #fff 1px, transparent 1px, transparent 3px);
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.25), transparent 60%),
+    radial-gradient(1px 1px at 78% 14%, rgba(255, 255, 255, 0.25), transparent 60%),
+    radial-gradient(1px 1px at 42% 68%, rgba(255, 255, 255, 0.25), transparent 60%),
+    radial-gradient(1px 1px at 88% 76%, rgba(255, 255, 255, 0.25), transparent 60%),
+    radial-gradient(1px 1px at 6% 84%, rgba(255, 255, 255, 0.25), transparent 60%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto, auto, auto;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 90%);
+}
+
+.hero-radial-glow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.2), transparent 70%);
+  transform: translateX(-50%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero-scanline {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(94, 234, 212, 0.4), transparent);
+  pointer-events: none;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+.corner-tick {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid theme("colors.accent.DEFAULT");
+  opacity: 0.5;
+}
+.corner-tick.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.corner-tick.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.corner-tick.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+.corner-tick.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+@keyframes intro-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--type-w, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
