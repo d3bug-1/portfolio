@@ -2,13 +2,13 @@ export const securityProfile = {
   status: "OPERATIONAL",
   ranking: {
     tryhackme: {
-      value: 4000,
-      display: "Top 4,000",
+      value: 2370,
+      display: "Top 2,370",
       label: "TryHackMe Global",
     },
     egypt: {
-      value: 78,
-      display: "#78",
+      value: 49,
+      display: "#49",
       label: "Egypt",
     },
   },
