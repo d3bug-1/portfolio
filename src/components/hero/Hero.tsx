@@ -30,7 +30,7 @@ export function Hero() {
             variants={blurReveal}
             className="text-[2.6rem] sm:text-[3.4rem] md:text-[4.2rem] font-semibold tracking-tight leading-[1.02] mb-3"
           >
-            0xD3ug
+            0xD3bug
           </motion.h1>
 
           <motion.p
