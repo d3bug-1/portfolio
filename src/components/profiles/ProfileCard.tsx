@@ -1,24 +1,32 @@
 import { ArrowRight } from "lucide-react";
-import { GlowCard } from "../ui/GlowCard";
 import { PlatformIcon } from "./PlatformIcon";
 import type { Profile } from "../../data/profiles";
 
 export function ProfileCard({ profile }: { profile: Profile }) {
   return (
-    <GlowCard as="a" href={profile.url} className="flex h-full items-center justify-between gap-4 p-5">
-      <div className="flex items-center gap-4 relative z-[1] min-w-0">
-        <span className="w-9 h-9 shrink-0 rounded-lg border border-border flex items-center justify-center text-muted">
-          <PlatformIcon logoKey={profile.logoKey} size={16} />
+    <a
+      href={profile.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="profile-card flex h-full flex-col items-start rounded-xl p-6"
+    >
+      <div className="flex w-full items-center justify-between gap-4">
+        <span className="profile-card-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border-bright bg-surface-2 text-secondary">
+          <PlatformIcon logoKey={profile.logoKey} size={20} />
         </span>
-        <div className="min-w-0">
-          <p className="text-sm font-medium">{profile.name}</p>
-          <p className="text-xs text-muted mt-0.5 line-clamp-2">{profile.description}</p>
-        </div>
+        <ArrowRight
+          size={16}
+          aria-hidden="true"
+          className="profile-card-arrow shrink-0 text-muted"
+        />
       </div>
-      <ArrowRight
-        size={16}
-        className="relative z-[1] shrink-0 text-muted-dim transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-      />
-    </GlowCard>
+
+      <p className="mt-5 text-[1rem] font-semibold tracking-tight text-ink leading-snug">
+        {profile.name}
+      </p>
+      <p className="mt-1.5 text-[0.875rem] text-secondary leading-[1.5]">
+        {profile.description}
+      </p>
+    </a>
   );
 }

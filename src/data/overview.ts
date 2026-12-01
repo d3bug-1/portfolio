@@ -1,17 +1,22 @@
 export const securityProfile = {
-  status: "OPERATIONAL",
   ranking: {
     tryhackme: {
-      value: 2370,
-      display: "Top 2,370",
-      label: "TryHackMe Global",
+      value: 1190,
+      display: "Top 1,190",
+      label: "TryHackMe",
+      caption: "Global Rank",
     },
     egypt: {
-      value: 49,
-      display: "#49",
-      label: "Egypt",
+      value: 22,
+      display: "#22",
+      label: "National Rank",
+      caption: "Egypt · TryHackMe",
     },
   },
-  primaryFocus: "Web & Mobile Security",
-  specialization: ["Penetration Testing", "ACTIVE DIRECTORY SECURITY (NEXT STEP)"],
+  portswigger: {
+    value: 58,
+    display: "58",
+    label: "PortSwigger",
+    caption: "Web Security Academy labs solved",
+  },
 };

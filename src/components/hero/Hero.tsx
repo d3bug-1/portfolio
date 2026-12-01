@@ -1,100 +1,99 @@
+import type { RefObject } from "react";
 import { motion } from "framer-motion";
 import { site } from "../../data/site";
 import { Button } from "../ui/Button";
-import { Badge } from "../ui/Badge";
 import { TerminalReadout } from "../terminal/TerminalReadout";
 import { SecurityBackground } from "./SecurityBackground";
+import { Container } from "../ui/Container";
 import { fadeUp, blurReveal, staggerChildren } from "../../lib/motion";
 
-export function Hero() {
+interface HeroProps {
+  titleRef?: RefObject<HTMLSpanElement | null>;
+  hideTitle?: boolean;
+  skipMotion?: boolean;
+}
+
+export function Hero({ titleRef, hideTitle = false, skipMotion = false }: HeroProps) {
   return (
-    <section className="relative border-b border-border overflow-hidden pt-24 pb-20 md:pt-32 md:pb-24">
+    <section className="relative border-b border-border-subtle overflow-hidden py-14 sm:py-16 md:py-20">
       <SecurityBackground />
 
-      <motion.div
-        initial="hidden"
-        animate="show"
-        variants={staggerChildren(0.12)}
-        className="relative z-[2] max-w-[1080px] mx-auto px-6 grid gap-14 md:grid-cols-[1.15fr_1fr] items-center"
-      >
-        <div>
-          <motion.p
-            variants={fadeUp}
-            className="font-mono text-xs tracking-[0.2em] text-accent mb-6 flex items-center gap-2.5"
-          >
-            <span className="w-5 h-px bg-accent shadow-[0_0_6px_rgba(94,234,212,0.35)]" />
-            PENETRATION TESTER • BUG HUNTER
-          </motion.p>
+      <Container>
+        <motion.div
+          initial={skipMotion ? false : "hidden"}
+          animate="show"
+          variants={staggerChildren(0.1)}
+          className="relative z-[2] grid gap-12 lg:gap-16 md:grid-cols-[1.15fr_0.95fr] items-center"
+        >
+          <div className="min-w-0">
+            <motion.p
+              variants={fadeUp}
+              className="font-mono text-[0.75rem] tracking-[0.12em] uppercase text-accent mb-4 flex items-center gap-2.5"
+            >
+              <span aria-hidden="true" className="w-5 h-px shrink-0 bg-accent shadow-[0_0_6px_rgba(94,234,212,0.35)]" />
+              <span>
+                {site.role} • {site.roleSecondary}
+              </span>
+            </motion.p>
 
-          <motion.h1
-            variants={blurReveal}
-            className="text-[2.6rem] sm:text-[3.4rem] md:text-[4.2rem] font-semibold tracking-tight leading-[1.02] mb-3"
-          >
-            0xD3bug
-          </motion.h1>
+            <motion.h1
+              variants={skipMotion ? undefined : blurReveal}
+              className="text-[2.6rem] sm:text-[3.4rem] md:text-[4.2rem] font-semibold tracking-tight leading-[1.02] mb-6"
+            >
+              <span
+                ref={titleRef}
+                style={hideTitle ? { opacity: 0 } : undefined}
+                className="inline-block"
+              >
+                {site.name}
+              </span>
+            </motion.h1>
 
-          <motion.p
-            variants={fadeUp}
-            className="max-w-[480px] text-[1.1rem] md:text-[1.3rem] text-ink/85 font-medium leading-snug mb-6"
-          >
-            {site.tagline}
-          </motion.p>
+            <motion.p variants={fadeUp} className="max-w-[58ch] text-secondary text-[1rem] leading-[1.65] mb-6">
+              {site.description}
+            </motion.p>
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-2.5 mb-7">
-            <Badge active>{site.role}</Badge>
-            <Badge active>{site.focus}</Badge>
-            <Badge active>{site.specialization}</Badge>
-          </motion.div>
+            <motion.p
+              variants={fadeUp}
+              className="flex items-center gap-2.5 font-mono text-[0.875rem] text-secondary mb-8"
+            >
+              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+              <span>{site.education}</span>
+            </motion.p>
 
-          <motion.p variants={fadeUp} className="max-w-[440px] text-muted text-[15px] mb-8">
-            {site.description}
-          </motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
+              <Button href="/about" showArrow>
+                About me
+              </Button>
+              <Button href="/contact" variant="ghost">
+                Let's connect
+              </Button>
+            </motion.div>
+          </div>
 
           <motion.div
-            variants={fadeUp}
-            className="flex flex-wrap gap-5 font-mono text-[11px] text-muted-dim mb-10"
+            variants={skipMotion ? undefined : blurReveal}
+            className="relative rounded-xl border border-border-bright bg-gradient-to-b from-surface to-surface-2 overflow-hidden shadow-ambient"
           >
-            <span className="flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-accent" />  Computer Science Student @ANU
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-accent" /> {site.availability.toLowerCase()}
-            </span>
-          </motion.div>
+            <span className="corner-tick tl" aria-hidden="true" />
+            <span className="corner-tick tr" aria-hidden="true" />
+            <span className="corner-tick bl" aria-hidden="true" />
+            <span className="corner-tick br" aria-hidden="true" />
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
-            <Button href="/about" showArrow>
-              About me
-            </Button>
-            <Button href="/contact" variant="ghost">
-              Let's connect
-            </Button>
-          </motion.div>
-        </div>
-
-        <motion.div
-          variants={blurReveal}
-          className="relative rounded-xl border border-border-bright bg-gradient-to-b from-surface to-surface-2 overflow-hidden shadow-ambient"
-        >
-          <span className="corner-tick tl" />
-          <span className="corner-tick tr" />
-          <span className="corner-tick bl" />
-          <span className="corner-tick br" />
-
-          <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-white/[0.015]">
-            <div className="flex gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-border-bright" />
-              <span className="w-2 h-2 rounded-full bg-border-bright" />
-              <span className="w-2 h-2 rounded-full bg-border-bright" />
+            <div className="min-h-[41px] flex items-center px-4 border-b border-border-subtle bg-white/[0.015]">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2 h-2 rounded-full bg-border-bright" />
+                <span className="w-2 h-2 rounded-full bg-border-bright" />
+                <span className="w-2 h-2 rounded-full bg-border-bright" />
+              </div>
             </div>
-            <span className="font-mono text-[10px] tracking-wide text-muted-dim">SESSION_0x4F2A</span>
-          </div>
 
-          <div className="p-5 min-h-[220px]">
-            <TerminalReadout />
-          </div>
+            <div className="p-6 sm:p-7">
+              <TerminalReadout />
+            </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </Container>
     </section>
   );
 }

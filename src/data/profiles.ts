@@ -1,8 +1,8 @@
 export interface Profile {
   name: string;
   description: string;
-  url: string
-  logoKey: "tryhackme" | "hackthebox" | "linkedin"
+  url: string;
+  logoKey: "tryhackme" | "hackthebox" | "github" | "linkedin";
 }
 
 export const profiles: Profile[] = [
@@ -17,6 +17,12 @@ export const profiles: Profile[] = [
     description: "Offensive security & penetration testing",
     url: "https://profile.hackthebox.com/profile/019cbf11-519a-7319-8bf6-aa8a70a929a3",
     logoKey: "hackthebox",
+  },
+  {
+    name: "GitHub",
+    description: "Code & repositories",
+    url: "https://github.com/d3bug-1",
+    logoKey: "github",
   },
   {
     name: "LinkedIn",

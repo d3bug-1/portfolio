@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import { aboutCopy, identityPanel } from "../../data/site";
+import clsx from "clsx";
+import { aboutCopy, site } from "../../data/site";
 import { fadeUp, staggerChildren } from "../../lib/motion";
+import { Container } from "../ui/Container";
 
 export function AboutSection() {
   return (
@@ -8,40 +10,35 @@ export function AboutSection() {
       id="about"
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={staggerChildren(0.1)}
-      className="scroll-mt-24 max-w-[760px] mx-auto px-6 pt-20 pb-16 grid gap-12 md:grid-cols-[1.3fr_1fr] items-start"
+      className="scroll-mt-24 section-padding"
     >
-      <div>
-        <motion.p variants={fadeUp} className="eyebrow-accent">Who Am I</motion.p>
-        <motion.h2 variants={fadeUp} className="text-[2rem] font-semibold tracking-tight my-4">
-          About {identityPanel[0].value}
-        </motion.h2>
-        {aboutCopy.paragraphs.map((p, i) => (
-          <motion.p key={i} variants={fadeUp} className="text-muted mb-4 leading-relaxed">
-            {p}
-          </motion.p>
-        ))}
-      </div>
+      <Container className="grid grid-cols-1 gap-8 min-[900px]:grid-cols-12 min-[900px]:gap-8 items-start">
+        <div className="min-[900px]:col-span-4 min-[900px]:pt-[2px]">
+          <motion.div variants={fadeUp}>
+            <p className="eyebrow-accent">Who Am I</p>
+          </motion.div>
+          <motion.h1
+            variants={fadeUp}
+            className="text-[2rem] md:text-[2.25rem] font-semibold tracking-tight leading-[1.15] mt-3"
+          >
+            About {site.name}
+          </motion.h1>
+        </div>
 
-      <motion.div
-        variants={fadeUp}
-        className="relative rounded-xl border border-border-bright bg-surface p-6 font-mono text-[13px]"
-      >
-        <span className="corner-tick tl" />
-        <span className="corner-tick tr" />
-        <span className="corner-tick bl" />
-        <span className="corner-tick br" />
-        <p className="text-[10px] tracking-[0.15em] text-muted-dim mb-4">IDENTITY_PANEL</p>
-        <dl className="space-y-3">
-          {identityPanel.map((row) => (
-            <div key={row.label} className="flex items-baseline justify-between gap-4">
-              <dt className="text-muted-dim text-[10px] uppercase tracking-wide">{row.label}</dt>
-              <dd className="text-ink">{row.value}</dd>
-            </div>
+        <div className="min-[900px]:col-start-5 min-[900px]:col-span-8 xl:col-start-6 xl:col-span-7 max-w-[66ch] min-[900px]:justify-self-end w-full space-y-5 text-[1.03125rem] leading-[1.7]">
+          {aboutCopy.paragraphs.map((p, i) => (
+            <motion.p
+              key={i}
+              variants={fadeUp}
+              className={clsx(i === 0 ? "text-ink" : "text-secondary")}
+            >
+              {p}
+            </motion.p>
           ))}
-        </dl>
-      </motion.div>
+        </div>
+      </Container>
     </motion.section>
   );
 }

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ContactForm } from "./ContactForm";
 import { fadeUp, staggerChildren } from "../../lib/motion";
+import { Container } from "../ui/Container";
 
 export function ContactSection() {
   return (
@@ -10,34 +11,29 @@ export function ContactSection() {
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       variants={staggerChildren(0.1)}
-      className="scroll-mt-24 max-w-[660px] mx-auto px-6 py-20 md:py-24 text-center"
+      className="scroll-mt-24 section-padding"
     >
-      <motion.div
-        variants={fadeUp}
-        className="inline-flex items-center gap-2 border border-border-bright bg-surface rounded-lg px-4 py-2.5 font-mono text-xs text-muted mb-9 shadow-[0_0_30px_-10px_rgba(94,234,212,0.2)]"
-      >
-        <span className="text-accent">SECURE CHANNEL</span>
-        <span className="text-muted-dim">·</span>
-        <span className="text-accent flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_6px_rgba(94,234,212,0.35)]" />
-          READY
-        </span>
-      </motion.div>
+      <Container>
+        <div className="max-w-[480px] mx-auto text-center">
+          <motion.div variants={fadeUp} className="mb-3">
+            <p className="eyebrow-accent">Contact</p>
+          </motion.div>
+          <motion.h1 variants={fadeUp} className="text-[2rem] md:text-[2.25rem] font-semibold tracking-tight mb-3">
+            Let's talk security.
+          </motion.h1>
+          <motion.p
+            variants={fadeUp}
+            className="text-secondary text-[1rem] leading-[1.65] max-w-[44ch] mx-auto mb-8 text-balance-safe"
+          >
+            Have a security project, collaboration opportunity, or simply want to get in touch? I'd be happy to hear
+            from you.
+          </motion.p>
 
-      <motion.p variants={fadeUp} className="eyebrow-accent mb-3">
-        Contact
-      </motion.p>
-      <motion.h2 variants={fadeUp} className="text-[2rem] font-semibold tracking-tight mb-3.5">
-        Let's talk security.
-      </motion.h2>
-      <motion.p variants={fadeUp} className="text-muted max-w-[440px] mx-auto mb-12">
-        Have a security project, collaboration opportunity, or simply want to get in touch? I'd be happy to hear
-        from you.
-      </motion.p>
-
-      <motion.div variants={fadeUp}>
-        <ContactForm />
-      </motion.div>
+          <motion.div variants={fadeUp}>
+            <ContactForm />
+          </motion.div>
+        </div>
+      </Container>
     </motion.section>
   );
 }

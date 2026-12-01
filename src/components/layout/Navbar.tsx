@@ -6,9 +6,10 @@ import clsx from "clsx";
 import { site } from "../../data/site";
 import { useScrolled } from "../../hooks/useMediaState";
 import { easeEntrance } from "../../lib/motion";
+import { Container } from "../ui/Container";
 
 const links = [
-  { to: "/", label: "Dashboard" },
+  { to: "/", label: "Home" },
   { to: "/about", label: "About Me" },
   { to: "/contact", label: "Contact" },
 ];
@@ -81,38 +82,51 @@ export function Navbar() {
     <header
       ref={headerRef}
       className={clsx(
-        "sticky top-0 z-50 border-b transition-all duration-300",
+        "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-base ease-standard",
         scrolled
-          ? "bg-base/90 backdrop-blur-xl border-border shadow-[0_12px_32px_-20px_rgba(0,0,0,0.6)]"
-          : "bg-base/50 backdrop-blur-md border-transparent"
+          ? "bg-base/90 backdrop-blur-xl border-border-subtle shadow-[0_12px_32px_-20px_rgba(0,0,0,0.6)]"
+          : "bg-base/60 backdrop-blur-md border-transparent"
       )}
     >
-      <div
+      <Container
         className={clsx(
-          "max-w-[1080px] mx-auto flex items-center justify-between px-6 transition-[padding] duration-300",
+          "flex items-center justify-between gap-4 transition-[padding] duration-base ease-standard",
           scrolled ? "py-3" : "py-4"
         )}
       >
         <Link
           to="/"
-          className="flex items-center gap-2.5 font-mono text-sm font-medium text-ink hover:text-accent transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded"
+          aria-label={`${site.name} — ${site.role}, Home`}
+          className="flex items-center gap-2.5 min-w-0 font-mono text-[0.875rem] font-medium text-ink hover:text-accent transition-colors duration-base ease-standard rounded py-0.5"
         >
-          <span className="relative w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_6px_1px_rgba(94,234,212,0.35)]">
+          <span
+            aria-hidden="true"
+            className="relative w-1.5 h-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_6px_1px_rgba(94,234,212,0.35)]"
+          >
             <span className="absolute -inset-1 rounded-full border border-accent opacity-50 animate-pingSlow" />
           </span>
-          {site.name} <span className="text-[10px] tracking-wide uppercase text-muted">/ {site.role}</span>
+          <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2 min-w-0">
+            <span className="leading-tight">{site.name}</span>
+            <span className="text-[0.75rem] tracking-[0.06em] uppercase text-secondary leading-tight">
+              <span className="hidden sm:inline text-muted mr-2" aria-hidden="true">
+                /
+              </span>
+              {site.role}
+            </span>
+          </span>
         </Link>
 
-        <nav className="hidden sm:flex items-center gap-8">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 shrink-0">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
+              end={link.to === "/"}
               className={({ isActive }) =>
                 clsx(
-                  "relative font-mono text-[13px] pb-1 transition-colors duration-200",
-                  isActive ? "text-ink" : "text-muted hover:text-ink",
-                  "after:absolute after:left-0 after:-bottom-1 after:h-px after:bg-accent after:shadow-[0_0_6px_rgba(94,234,212,0.35)] after:transition-all after:duration-300",
+                  "relative font-mono text-[0.875rem] py-1.5 transition-colors duration-base ease-standard rounded",
+                  isActive ? "text-ink" : "text-secondary hover:text-ink",
+                  "after:absolute after:left-0 after:bottom-0 after:h-px after:bg-accent after:shadow-[0_0_6px_rgba(94,234,212,0.35)] after:transition-all after:duration-base after:ease-standard",
                   isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
                 )
               }
@@ -124,25 +138,26 @@ export function Navbar() {
 
         <button
           ref={toggleRef}
-          aria-label={open ? "Close menu" : "Open menu"}
+          type="button"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
-          className="sm:hidden w-11 h-11 flex items-center justify-center text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded"
+          className="md:hidden w-11 h-11 shrink-0 flex items-center justify-center text-ink rounded-lg border border-transparent hover:border-border-control active:bg-white/[0.04] transition-colors duration-fast ease-standard"
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
-      </div>
+      </Container>
 
       <AnimatePresence>
         {open && (
           <>
             <motion.button
               type="button"
-              aria-label="Close menu"
+              aria-label="Close navigation menu"
               tabIndex={-1}
               onClick={closeMenu}
-              className="sm:hidden fixed inset-x-0 top-[var(--nav-h,56px)] bottom-0 bg-base/70 backdrop-blur-sm"
+              className="md:hidden fixed inset-x-0 top-[var(--nav-h,56px)] bottom-0 bg-base/75 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -154,30 +169,32 @@ export function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
-              className="sm:hidden relative border-t border-border bg-base/95 backdrop-blur-xl overflow-hidden"
+              className="md:hidden relative border-t border-border-subtle bg-base/95 backdrop-blur-xl overflow-hidden"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.28, ease: easeEntrance }}
+              transition={{ duration: 0.24, ease: easeEntrance }}
             >
-              <nav className="flex flex-col px-6 py-2">
+              <Container as="nav" aria-label="Mobile navigation" className="flex flex-col py-2">
                 {links.map((link) => (
                   <NavLink
                     key={link.to}
                     to={link.to}
+                    end={link.to === "/"}
                     onClick={closeMenu}
                     className={({ isActive }) =>
                       clsx(
-                        "min-h-12 flex items-center gap-2.5 font-mono text-sm border-b border-border last:border-none transition-colors",
-                        isActive ? "text-accent" : "text-muted hover:text-ink"
+                        "min-h-12 flex items-center gap-2.5 font-mono text-[0.875rem] border-b border-border-subtle last:border-none transition-colors duration-fast ease-standard rounded",
+                        isActive ? "text-accent" : "text-secondary hover:text-ink"
                       )
                     }
                   >
                     {({ isActive }) => (
                       <>
                         <span
+                          aria-hidden="true"
                           className={clsx(
-                            "w-1 h-1 rounded-full bg-accent transition-opacity",
+                            "w-1.5 h-1.5 rounded-full bg-accent transition-opacity duration-fast",
                             isActive ? "opacity-100" : "opacity-0"
                           )}
                         />
@@ -186,7 +203,7 @@ export function Navbar() {
                     )}
                   </NavLink>
                 ))}
-              </nav>
+              </Container>
             </motion.div>
           </>
         )}

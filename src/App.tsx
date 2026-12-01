@@ -1,29 +1,70 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { Component, useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode, RefObject } from "react";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { AmbientBackground } from "./components/layout/AmbientBackground";
-import { CustomCursor } from "./components/layout/CustomCursor";
 import { PageTransition } from "./components/layout/PageTransition";
-import { CinematicIntro } from "./components/intro/CinematicIntro";
+import { DebugResolveIntro } from "./components/intro/DebugResolveIntro";
 import { Dashboard } from "./pages/Dashboard";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
 import { useScrollRestoration } from "./hooks/useScrollRestoration";
 
-const INTRO_SESSION_KEY = "cinematic-intro-seen";
+const INTRO_SESSION_KEY = "debug-resolve-intro-seen";
+let memoryIntroSeen = false;
+let initialIntroDecision: boolean | null = null;
 
-function readIntroPending() {
-  if (typeof window === "undefined") return false;
+function markIntroSeen() {
+  memoryIntroSeen = true;
+  if (typeof window === "undefined") return;
   try {
-    return !sessionStorage.getItem(INTRO_SESSION_KEY);
+    sessionStorage.setItem(INTRO_SESSION_KEY, "1");
   } catch {
-    return true;
+    // Fallback to in-memory flag when sessionStorage is unavailable
   }
 }
 
-function AppRoutes() {
+function readInitialIntroActive(): boolean {
+  if (typeof window === "undefined") return false;
+  if (initialIntroDecision !== null) return initialIntroDecision;
+
+  let reducedMotion = false;
+  try {
+    reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    reducedMotion = false;
+  }
+
+  let alreadySeen = memoryIntroSeen;
+  try {
+    if (sessionStorage.getItem(INTRO_SESSION_KEY)) {
+      alreadySeen = true;
+    }
+  } catch {
+    // Use memoryIntroSeen fallback
+  }
+
+  const path = window.location.pathname;
+  const startedOnHome = path === "/" || path === "/dashboard";
+
+  // Always mark seen for this browser session (even when starting off Home)
+  markIntroSeen();
+
+  initialIntroDecision = startedOnHome && !alreadySeen && !reducedMotion;
+  return initialIntroDecision;
+}
+
+function AppRoutes({
+  heroTitleRef,
+  hideHeroTitle,
+  skipHeroMotion,
+}: {
+  heroTitleRef: RefObject<HTMLSpanElement | null>;
+  hideHeroTitle: boolean;
+  skipHeroMotion: boolean;
+}) {
   useScrollRestoration();
   const location = useLocation();
   return (
@@ -33,11 +74,14 @@ function AppRoutes() {
           path="/"
           element={
             <PageTransition>
-              <Dashboard />
+              <Dashboard
+                heroTitleRef={heroTitleRef}
+                hideHeroTitle={hideHeroTitle}
+                skipHeroMotion={skipHeroMotion}
+              />
             </PageTransition>
           }
         />
-        {}
         <Route path="/dashboard" element={<Navigate to="/" replace />} />
         <Route
           path="/about"
@@ -61,8 +105,31 @@ function AppRoutes() {
   );
 }
 
+class IntroErrorBoundary extends Component<
+  { onFallback: () => void; children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onFallback();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export default function App() {
-  const [introActive, setIntroActive] = useState(readIntroPending);
+  const [introActive, setIntroActive] = useState(readInitialIntroActive);
+  const [introTravelling, setIntroTravelling] = useState(false);
+  const [playedIntro] = useState(introActive);
+  const heroTitleRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = introActive ? "hidden" : "";
@@ -71,35 +138,40 @@ export default function App() {
     };
   }, [introActive]);
 
+  const handleStartTravel = useCallback(() => {
+    setIntroTravelling(true);
+  }, []);
+
+  const handleFinishIntro = useCallback(() => {
+    setIntroTravelling(false);
+    setIntroActive(false);
+  }, []);
+
   return (
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
-        {introActive && <CinematicIntro onFinish={() => setIntroActive(false)} />}
+        {introActive && (
+          <IntroErrorBoundary onFallback={handleFinishIntro}>
+            <DebugResolveIntro
+              targetRef={heroTitleRef}
+              onStartTravel={handleStartTravel}
+              onFinish={handleFinishIntro}
+            />
+          </IntroErrorBoundary>
+        )}
 
-        <CustomCursor />
-
-        <motion.div
-          initial={false}
-          animate={introActive ? "hidden" : "show"}
-          variants={{
-            hidden: { opacity: 0, y: 10, scale: 0.985, filter: "blur(10px)" },
-            show: {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              filter: "blur(0px)",
-              transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: introActive ? 0 : 0.1 },
-            },
-          }}
-          className="relative min-h-screen flex flex-col"
-        >
+        <div className="relative min-h-screen flex flex-col">
           <AmbientBackground />
           <Navbar />
           <main id="top" className="flex-1 flex flex-col relative z-[3]">
-            <AppRoutes />
+            <AppRoutes
+              heroTitleRef={heroTitleRef}
+              hideHeroTitle={introActive && introTravelling}
+              skipHeroMotion={playedIntro}
+            />
           </main>
           <Footer />
-        </motion.div>
+        </div>
       </MotionConfig>
     </BrowserRouter>
   );

@@ -4,7 +4,6 @@ export function SecurityBackground() {
       <div className="hero-grid-bg" aria-hidden="true" />
       <div className="hero-radial-glow" aria-hidden="true" />
 
-      {}
       <div className="hero-scanline animate-scanSweep hidden md:block" aria-hidden="true" />
 
       <svg
@@ -26,13 +25,6 @@ export function SecurityBackground() {
         <circle cx="680" cy="300" r="2.5" fill="currentColor" />
         <circle cx="800" cy="110" r="2.5" fill="currentColor" />
       </svg>
-
-      <span
-        className="absolute bottom-5 right-6 hidden md:inline-block font-mono text-[10px] tracking-[0.2em] text-muted-dim/60"
-        aria-hidden="true"
-      >
-        NODE · SECURE_CHANNEL
-      </span>
     </>
   );
 }

@@ -4,21 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: "#07090A",
-        surface: "#0D1112",
-        "surface-2": "#111718",
+        base: "var(--bg-base)",
+        surface: "var(--bg-surface)",
+        "surface-2": "var(--bg-surface-2)",
+        ink: "var(--text-primary)",
+        primary: "var(--text-primary)",
+        secondary: "var(--text-secondary)",
+        muted: "var(--text-muted)",
         border: {
-          DEFAULT: "rgba(255,255,255,0.08)",
-          bright: "rgba(255,255,255,0.16)",
+          subtle: "var(--border-subtle)",
+          DEFAULT: "var(--border-default)",
+          bright: "var(--border-bright)",
+          chip: "var(--border-chip)",
+          control: "var(--border-control)",
         },
-        ink: "#F2F5F3",
-        muted: "#8A9691",
-        "muted-dim": "#565F5B",
         accent: {
           DEFAULT: "#5EEAD4",
-          soft: "rgba(94,234,212,0.12)",
-          dim: "rgba(94,234,212,0.2)",
-          glow: "rgba(94,234,212,0.35)",
+          soft: "rgba(94, 234, 212, 0.12)",
+          dim: "rgba(94, 234, 212, 0.2)",
+          glow: "rgba(94, 234, 212, 0.35)",
+          control: "rgba(94, 234, 212, 0.55)",
         },
       },
       fontFamily: {
@@ -26,14 +31,17 @@ export default {
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
-        ambient: "0 24px 70px -24px rgba(0,0,0,0.6)",
-        glow: "0 0 24px -4px rgba(94,234,212,0.35)",
+        ambient: "0 24px 70px -24px rgba(0, 0, 0, 0.6)",
+        glow: "0 0 24px -4px rgba(94, 234, 212, 0.35)",
+      },
+      transitionDuration: {
+        fast: "150ms",
+        base: "200ms",
+      },
+      transitionTimingFunction: {
+        standard: "cubic-bezier(0.2, 0, 0, 1)",
       },
       keyframes: {
-        blink: {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
-        },
         pingSlow: {
           "0%": { transform: "scale(0.6)", opacity: "0.6" },
           "100%": { transform: "scale(1.8)", opacity: "0" },
@@ -46,12 +54,11 @@ export default {
         },
       },
       animation: {
-        blink: "blink 1s step-start infinite",
         pingSlow: "pingSlow 2s ease-out infinite",
         scanSweep: "scanSweep 9s linear infinite",
       },
     },
   },
 
-  plugins: []
+  plugins: [],
 };
