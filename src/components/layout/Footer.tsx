@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="border-t border-border-subtle relative z-[3]">
       <Container className="py-8 flex flex-col lg:flex-row lg:flex-wrap items-start lg:items-center justify-between gap-4 text-[0.875rem] font-mono text-muted">
         <p>
-          © {year} {site.name}. {site.footerNote}
+          © {year} {site.name}. {}
         </p>
         <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link
